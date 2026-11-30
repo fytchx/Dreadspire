@@ -56,7 +56,7 @@ func _physics_process(delta: float) -> void:
 	if dist > attack_range:
 		velocity.x = signf(dx) * move_speed
 		if is_on_floor() and dy < -85.0 and absf(dx) < 220.0:
-			velocity.y = -580.0
+			velocity.y = -720.0
 	else:
 		velocity.x = 0.0
 		atk_timer -= delta
