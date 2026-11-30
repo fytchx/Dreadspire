@@ -1,0 +1,91 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/loadout/LoadoutModalController.gd" id="1_modal"]
+
+[node name="LoadoutModal" type="PanelContainer"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = 48.0
+offset_right = -24.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_modal")
+
+[node name="VBox" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Header" type="Label" parent="VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 22
+text = "CHRONO-ASTROLABE TIMELINE FREEZE"
+horizontal_alignment = 1
+
+[node name="ClassRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ClassOption" type="OptionButton" parent="VBox/ClassRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SpecOption" type="OptionButton" parent="VBox/ClassRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GearHeader" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Equipped Gear (Top) vs. Shared Stash (Bottom):"
+
+[node name="GearStashRow" type="VBoxContainer" parent="VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="EquippedList" type="ItemList" parent="VBox/GearStashRow"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StashList" type="ItemList" parent="VBox/GearStashRow"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EquipStashBtn" type="Button" parent="VBox"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+text = "Equip Selected Item From Shared Stash"
+
+[node name="TmogHeader" type="Label" parent="VBox"]
+layout_mode = 2
+text = "Transmog Mirror Override:"
+
+[node name="TransmogRow" type="HBoxContainer" parent="VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SlotOption" type="OptionButton" parent="VBox/TransmogRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StyleOption" type="OptionButton" parent="VBox/TransmogRow"]
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ApplyTmogBtn" type="Button" parent="VBox/TransmogRow"]
+custom_minimum_size = Vector2(110, 44)
+layout_mode = 2
+text = "Apply Look"
+
+[node name="ResumeBtn" type="Button" parent="VBox"]
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+text = "Unfreeze Timeline & Resume Combat"
