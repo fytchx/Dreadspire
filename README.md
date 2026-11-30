@@ -1,0 +1,12 @@
+# Dreadspire: The Ley-Vaults (Playable Slice v0.1)
+
+A 2D side-scrolling platformer ARPG auto-battler built in **Godot 4.3+**, blending *Path of Exile* itemization and elemental resistance checks, *World of Warcraft* pet stances and transmog collection, and *Karazhan*-inspired haunted arcane spire wings.
+
+## Features in Playable Slice v0.1
+- **Portrait-First Adaptive UI (`720x1280`):** Dark-fantasy gothic HUD with Health/Resource globes, 4-button priority ability bar, 3 Health + 5 Resource flasks, WoW Pet Stances (`Aggressive`, `Defensive`, `Passive`), and Chrono-Astrolabe speed controls (`0.25x`, `1.0x`, `2.0x`, plus `Timeline Freeze` loadout pause).
+- **2 Playable Classes & 4 Specializations:**
+  - **Vanguard** (*Juggernaut* & *Berserker*) — Rage resource, melee gap-closers, ground slams, and stacking Bleeds.
+  - **Arcanist** (*Pyromancer* & *Shadowweaver*) — Mana resource, projectile/AoE spells, Ignite & Chaos DoTs, and defensive blinks.
+- **2D Modular Paper-Doll & Transmog Mirror:** Real-time visual armor/weapon layer swapping (`Head`, `Chest`, `Legs`, `MainHand`, `OffHand`, `Cloak`) with an account-wide Transmog Mirror override system.
+- **Wing 2 Arena (`The Scorched Menagerie & Demon-Forge`):** 3-tier platformer arena with one-way drop-through floors, jump arcs, enemy waves, a Fire-damage Forge-Warden boss, and Extraction Beacon loot banking.
+- **Automated Android APK Builds:** Pushing to `main` triggers `.github/workflows/build-android-apk.yml` to compile `dreadspire-v0.1.apk`.

@@ -1,0 +1,54 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/ai/HeroAI.gd" id="1_hero"]
+[ext_resource type="Script" path="res://scripts/combat/PaperDollVisuals.gd" id="2_vis"]
+[ext_resource type="Script" path="res://scripts/ai/PlatformNavigator.gd" id="3_nav"]
+[ext_resource type="Script" path="res://scripts/combat/SkillExecutor.gd" id="4_skl"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hero"]
+radius = 16.0
+height = 56.0
+
+[node name="HeroPaperDoll" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 3
+script = ExtResource("1_hero")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("CapsuleShape2D_hero")
+
+[node name="PaperDollVisuals" type="Node2D" parent="."]
+position = Vector2(0, -28)
+script = ExtResource("2_vis")
+
+[node name="Cloak" type="Polygon2D" parent="PaperDollVisuals"]
+polygon = PackedVector2Array(-6, -12, -20, 18, -8, 22, -2, -6)
+color = Color(0.35, 0.22, 0.22, 1)
+
+[node name="Legs" type="Polygon2D" parent="PaperDollVisuals"]
+polygon = PackedVector2Array(-8, 8, 8, 8, 10, 28, -10, 28)
+color = Color(0.45, 0.48, 0.52, 1)
+
+[node name="Chest" type="Polygon2D" parent="PaperDollVisuals"]
+polygon = PackedVector2Array(-12, -12, 12, -12, 10, 10, -10, 10)
+color = Color(0.55, 0.58, 0.64, 1)
+
+[node name="Head" type="Polygon2D" parent="PaperDollVisuals"]
+polygon = PackedVector2Array(-10, -30, 10, -30, 10, -13, -10, -13)
+color = Color(0.62, 0.65, 0.7, 1)
+
+[node name="OffHand" type="Polygon2D" parent="PaperDollVisuals"]
+polygon = PackedVector2Array(-18, -8, -10, -8, -10, 10, -18, 10)
+color = Color(0.58, 0.6, 0.66, 1)
+
+[node name="MainHand" type="Polygon2D" parent="PaperDollVisuals"]
+position = Vector2(12, -2)
+polygon = PackedVector2Array(-3, -24, 4, -24, 4, 6, -3, 6)
+color = Color(0.82, 0.85, 0.9, 1)
+
+[node name="PlatformNavigator" type="Node" parent="."]
+script = ExtResource("3_nav")
+
+[node name="SkillExecutor" type="Node" parent="."]
+script = ExtResource("4_skl")
