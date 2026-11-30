@@ -17,8 +17,10 @@ var current_resource: float = 100.0
 var armor: float = 50.0
 var resistances: Dictionary = {}
 var damage_bonus: float = 0.0
+
 var dr_buff_timer: float = 0.0
 var haste_buff_timer: float = 0.0
+
 var priority_target: Node2D = null
 var move_beacon: Vector2 = Vector2.ZERO
 var move_beacon_timer: float = 0.0
@@ -75,10 +77,14 @@ func use_resource_flask() -> bool:
 	return true
 
 func _physics_process(delta: float) -> void:
-	dr_buff_timer = maxf(0.0, dr_buff_timer - delta)
-	haste_buff_timer = maxf(0.0, haste_buff_timer - delta)
-	move_beacon_timer = maxf(0.0, move_beacon_timer - delta)
+	if dr_buff_timer > 0.0:
+		dr_buff_timer -= delta
+	if haste_buff_timer > 0.0:
+		haste_buff_timer -= delta
+	if move_beacon_timer > 0.0:
+		move_beacon_timer -= delta
 
+	# Resource generation
 	if _is_rage_class():
 		current_resource = maxf(0.0, current_resource - 2.0 * delta)
 	else:
@@ -90,6 +96,7 @@ func _physics_process(delta: float) -> void:
 	var enemies: Array = get_tree().get_nodes_in_group("enemies")
 	var stance: int = GameState.current_stance
 
+	# PASSIVE stance: sprint straight to Extraction Beacon
 	if stance == GameState.PetStance.PASSIVE:
 		var nav_p: Dictionary = navigator.step_navigation(self, extraction_point, 20.0, false, false, delta)
 		visuals.update_animation(delta, nav_p["is_moving"], nav_p["facing"])
@@ -98,6 +105,7 @@ func _physics_process(delta: float) -> void:
 		_emit_vitals()
 		return
 
+	# Tactical Move-To Ping override
 	if move_beacon_timer > 0.0:
 		var nav_b: Dictionary = navigator.step_navigation(self, move_beacon, 16.0, false, false, delta)
 		visuals.update_animation(delta, nav_b["is_moving"], nav_b["facing"])
@@ -106,6 +114,7 @@ func _physics_process(delta: float) -> void:
 
 	var target: Node2D = _pick_target(enemies)
 	if target == null:
+		# Wave cleared -> move toward Extraction Beacon
 		var nav_idle: Dictionary = navigator.step_navigation(self, extraction_point, 24.0, false, false, delta)
 		visuals.update_animation(delta, nav_idle["is_moving"], nav_idle["facing"])
 		if global_position.distance_to(extraction_point) < 48.0:
@@ -116,14 +125,19 @@ func _physics_process(delta: float) -> void:
 	var is_ranged: bool = not _is_rage_class()
 	var desired_range: float = 240.0 if is_ranged else 68.0
 	var kite_away: bool = is_ranged and (stance == GameState.PetStance.DEFENSIVE or global_position.distance_to(target.global_position) < 115.0)
-	var hold_elevation: bool = stance == GameState.PetStance.DEFENSIVE
+	var hold_elevation: bool = (stance == GameState.PetStance.DEFENSIVE)
+
 	var nav: Dictionary = navigator.step_navigation(self, target.global_position, desired_range, kite_away, hold_elevation, delta)
 	visuals.update_animation(delta, nav["is_moving"], nav["facing"])
 
+	# Execute Priority Skill Rotation
 	var base_power: float = (26.0 + GameState.hero_level * 5.0) * (1.0 + damage_bonus)
-	var result: Dictionary = skill_exec.try_execute_priority(self, target, enemies, GameState.selected_spec, _is_rage_class(), current_resource, base_power)
+	var result: Dictionary = skill_exec.try_execute_priority(
+		self, target, enemies, GameState.selected_spec, _is_rage_class(), current_resource, base_power
+	)
 	if result.get("casted", false):
 		_apply_skill_effect(result, target, enemies)
+
 	_emit_vitals()
 
 func _pick_target(enemies: Array) -> Node2D:
@@ -158,6 +172,7 @@ func _apply_skill_effect(result: Dictionary, target: Node2D, enemies: Array) -> 
 		current_resource = maxf(0.0, current_resource - cost)
 
 	visuals.trigger_attack_swing()
+
 	if stype == "buff_dr":
 		dr_buff_timer = 4.0
 		return
@@ -176,6 +191,7 @@ func _apply_skill_effect(result: Dictionary, target: Node2D, enemies: Array) -> 
 
 	var center: Vector2 = target.global_position if stype in ["ranged", "aoe"] else global_position
 	var total_dealt: float = 0.0
+
 	for e in enemies:
 		if not is_instance_valid(e):
 			continue

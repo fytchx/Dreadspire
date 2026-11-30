@@ -7,4 +7,233 @@ layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 script = ExtResource("1_hud")
+
+[node name="TopBanner" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 14.0
+offset_right = -16.0
+offset_bottom = 78.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="BannerLabel" type="Label" parent="TopBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.76, 0.35, 1)
+theme_override_font_sizes/font_size = 20
+text = "Dreadspire — Wing 2: The Scorched Menagerie"
+horizontal_alignment = 1
+
+[node name="StatsLabel" type="Label" parent="TopBanner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.82, 0.82, 0.88, 1)
+theme_override_font_sizes/font_size = 15
+text = "Lv.1 Vanguard (Juggernaut) | Fire Res: 70%"
+horizontal_alignment = 1
+
+[node name="BottomPanel" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 14.0
+offset_top = -435.0
+offset_right = -14.0
+offset_bottom = -12.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/separation = 10
+
+[node name="ChronoRow" type="HBoxContainer" parent="BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SlowBtn" type="Button" parent="BottomPanel/ChronoRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0.25x Slow-Mo"
+
+[node name="NormBtn" type="Button" parent="BottomPanel/ChronoRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "1.0x Normal"
+
+[node name="FastBtn" type="Button" parent="BottomPanel/ChronoRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "2.0x Fast"
+
+[node name="FreezeBtn" type="Button" parent="BottomPanel/ChronoRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "FREEZE / GEAR"
+
+[node name="StanceRow" type="HBoxContainer" parent="BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AggressiveBtn" type="Button" parent="BottomPanel/StanceRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Stance: AGGRESSIVE"
+
+[node name="DefensiveBtn" type="Button" parent="BottomPanel/StanceRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Stance: DEFENSIVE"
+
+[node name="PassiveBtn" type="Button" parent="BottomPanel/StanceRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Stance: EXTRACT"
+
+[node name="FlaskRow" type="HBoxContainer" parent="BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HealthFlaskBtn" type="Button" parent="BottomPanel/FlaskRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "HP Flask (3/3)"
+
+[node name="ResourceFlaskBtn" type="Button" parent="BottomPanel/FlaskRow"]
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Res Flask (5/5)"
+
+[node name="SatchelLabel" type="Label" parent="BottomPanel/FlaskRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Satchel: 0 | Stash: 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HotbarRow" type="HBoxContainer" parent="BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SkillBtn0" type="Button" parent="BottomPanel/HotbarRow"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Skill 1"
+
+[node name="SkillBtn1" type="Button" parent="BottomPanel/HotbarRow"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Skill 2"
+
+[node name="SkillBtn2" type="Button" parent="BottomPanel/HotbarRow"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Skill 3"
+
+[node name="SkillBtn3" type="Button" parent="BottomPanel/HotbarRow"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Skill 4"
+
+[node name="GlobesRow" type="HBoxContainer" parent="BottomPanel"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="HealthGlobe" type="ColorRect" parent="BottomPanel/GlobesRow"]
+custom_minimum_size = Vector2(130, 84)
+layout_mode = 2
+color = Color(0.18, 0.06, 0.08, 1)
+
+[node name="HPFill" type="ColorRect" parent="BottomPanel/GlobesRow/HealthGlobe"]
+offset_right = 130.0
+offset_bottom = 84.0
+color = Color(0.76, 0.14, 0.18, 1)
+
+[node name="HPLabel" type="Label" parent="BottomPanel/GlobesRow/HealthGlobe"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "HP
+300/300"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResourceGlobe" type="ColorRect" parent="BottomPanel/GlobesRow"]
+custom_minimum_size = Vector2(130, 84)
+layout_mode = 2
+color = Color(0.08, 0.10, 0.20, 1)
+
+[node name="ResFill" type="ColorRect" parent="BottomPanel/GlobesRow/ResourceGlobe"]
+offset_right = 130.0
+offset_bottom = 84.0
+color = Color(0.85, 0.36, 0.12, 1)
+
+[node name="ResLabel" type="Label" parent="BottomPanel/GlobesRow/ResourceGlobe"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "RAGE
+25/100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="OutcomePanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -180.0
+offset_right = 260.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="OutcomePanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="OutcomeTitle" type="Label" parent="OutcomePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "EXTRACTION COMPLETE"
+horizontal_alignment = 1
+
+[node name="OutcomeBody" type="Label" parent="OutcomePanel/VBox"]
+layout_mode = 2
+text = "Items banked into Shared Stash."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RestartBtn" type="Button" parent="OutcomePanel/VBox"]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Enter Wing Again"

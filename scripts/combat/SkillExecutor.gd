@@ -46,9 +46,19 @@ func tick_cooldowns(delta: float, haste_mult: float = 1.0) -> void:
 func reset_cooldowns() -> void:
 	cooldowns = [0.0, 0.0, 0.0, 0.0]
 
-func try_execute_priority(hero: Node2D, target: Node2D, enemies: Array, spec_name: String, is_rage_class: bool, current_resource: float, base_power: float) -> Dictionary:
+func try_execute_priority(
+	hero: Node2D,
+	target: Node2D,
+	enemies: Array,
+	spec_name: String,
+	is_rage_class: bool,
+	current_resource: float,
+	base_power: float
+) -> Dictionary:
 	var kit: Array[Dictionary] = get_spec_kit(spec_name)
 	var dist_to_target: float = hero.global_position.distance_to(target.global_position)
+
+	# Priority check: defensive/escape first if enemy is right on top of ranged caster
 	var order := [3, 2, 1, 0]
 	for idx in order:
 		if cooldowns[idx] > 0.0:
@@ -74,5 +84,11 @@ func try_execute_priority(hero: Node2D, target: Node2D, enemies: Array, spec_nam
 
 		cooldowns[idx] = float(skill["cd"])
 		skill_casted.emit(skill["name"], int(skill["school"]))
-		return {"casted": true, "skill": skill, "slot_index": idx, "power": base_power * float(skill["mult"])}
+		return {
+			"casted": true,
+			"skill": skill,
+			"slot_index": idx,
+			"power": base_power * float(skill["mult"])
+		}
+
 	return {"casted": false}

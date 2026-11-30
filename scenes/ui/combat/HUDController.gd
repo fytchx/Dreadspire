@@ -42,6 +42,7 @@ func _ready() -> void:
 	stance_aggr_btn.pressed.connect(func(): GameState.set_stance(GameState.PetStance.AGGRESSIVE))
 	stance_def_btn.pressed.connect(func(): GameState.set_stance(GameState.PetStance.DEFENSIVE))
 	stance_pass_btn.pressed.connect(func(): GameState.set_stance(GameState.PetStance.PASSIVE))
+
 	speed_slow_btn.pressed.connect(func(): GameState.set_game_speed(0.25))
 	speed_norm_btn.pressed.connect(func(): GameState.set_game_speed(1.0))
 	speed_fast_btn.pressed.connect(func(): GameState.set_game_speed(2.0))
@@ -78,24 +79,28 @@ func _process(_delta: float) -> void:
 		if i < kit.size():
 			var sname: String = kit[i]["name"]
 			if cds[i] > 0.05:
-				skill_buttons[i].text = "%s\n%.1fs" % [sname, cds[i]]
+				skill_buttons[i].text = "%s
+%.1fs" % [sname, cds[i]]
 				skill_buttons[i].modulate = Color(0.55, 0.55, 0.60)
 			else:
-				skill_buttons[i].text = "%s\nREADY" % sname
+				skill_buttons[i].text = "%s
+READY" % sname
 				skill_buttons[i].modulate = Color(1.0, 1.0, 1.0)
 
 func _on_hp_changed(cur: float, maximum: float) -> void:
 	var ratio: float = clampf(cur / maxf(maximum, 1.0), 0.0, 1.0)
 	hp_fill.size.y = 84.0 * ratio
 	hp_fill.position.y = 84.0 - hp_fill.size.y
-	hp_label.text = "HP\n%d/%d" % [int(cur), int(maximum)]
+	hp_label.text = "HP
+%d/%d" % [int(cur), int(maximum)]
 
 func _on_res_changed(cur: float, maximum: float, is_rage: bool) -> void:
 	var ratio: float = clampf(cur / maxf(maximum, 1.0), 0.0, 1.0)
 	res_fill.size.y = 84.0 * ratio
 	res_fill.position.y = 84.0 - res_fill.size.y
 	res_fill.color = Color(0.85, 0.36, 0.12) if is_rage else Color(0.18, 0.48, 0.92)
-	res_label.text = "%s\n%d/%d" % ["RAGE" if is_rage else "MANA", int(cur), int(maximum)]
+	res_label.text = "%s
+%d/%d" % ["RAGE" if is_rage else "MANA", int(cur), int(maximum)]
 
 func _on_hp_flask() -> void:
 	if hero_ref and is_instance_valid(hero_ref):
@@ -118,7 +123,7 @@ func _refresh_header_and_skills() -> void:
 		GameState.hero_level,
 		GameState.selected_class,
 		GameState.selected_spec,
-		int(float(stats["fire_res"])*100.0),
+		int(float(stats["fire_res"]) * 100.0),
 		int(stats["armor"])
 	]
 
@@ -140,8 +145,10 @@ func show_outcome(victory: bool, item_count: int) -> void:
 	if victory:
 		outcome_title.text = "EXTRACTION SUCCESSFUL!"
 		outcome_title.modulate = Color(0.45, 1.0, 0.55)
-		outcome_body.text = "Astral Tether secured %d item(s) into your Shared Stash + 25 Shards.\nYour XP, Level, and Transmog unlocks are safe." % item_count
+		outcome_body.text = "Astral Tether secured %d item(s) into your Shared Stash + 25 Shards.
+Your XP, Level, and Transmog unlocks are safe." % item_count
 	else:
 		outcome_title.text = "ASTRAL TETHER SNAPPED!"
 		outcome_title.modulate = Color(1.0, 0.35, 0.35)
-		outcome_body.text = "Your champion fell in Wing 2 and forfeited %d unextracted item(s) in the Run Satchel.\nEquipped Gear, XP, and Shared Stash remain intact." % item_count
+		outcome_body.text = "Your champion fell in Wing 2 and forfeited %d unextracted item(s) in the Run Satchel.
+Equipped Gear, XP, and Shared Stash remain intact." % item_count

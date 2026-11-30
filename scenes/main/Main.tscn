@@ -7,9 +7,9 @@
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 
-[node name="ArenaHolder" type="Node2D"]
+[node name="ArenaHolder" type="Node2D" parent="."]
 
-[node name="UILayer" type="CanvasLayer"]
+[node name="UILayer" type="CanvasLayer" parent="."]
 
 [node name="CombatHUD" parent="UILayer" instance=ExtResource("2_hud")]
 

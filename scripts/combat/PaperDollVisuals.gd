@@ -33,11 +33,13 @@ func update_animation(delta: float, moving: bool, facing_dir: float) -> void:
 	is_moving = moving
 	scale.x = 1.0 if facing_dir >= 0.0 else -1.0
 	anim_time += delta * (10.0 if is_moving else 3.2)
+
 	var bob: float = sin(anim_time) * (3.5 if is_moving else 1.5)
 	chest_poly.position.y = bob
 	head_poly.position.y = bob
 	cloak_poly.rotation = sin(anim_time * 0.8) * (0.18 if is_moving else 0.05)
 	legs_poly.scale.y = 1.0 + sin(anim_time * 2.0) * (0.08 if is_moving else 0.0)
+
 	if attack_swing_timer > 0.0:
 		attack_swing_timer -= delta
 		main_hand_poly.rotation = lerpf(0.0, 1.35, 1.0 - (attack_swing_timer / 0.22))
