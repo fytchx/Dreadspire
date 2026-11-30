@@ -10,3 +10,19 @@ A 2D side-scrolling platformer ARPG auto-battler built in **Godot 4.3+**, blendi
 - **2D Modular Paper-Doll & Transmog Mirror:** Real-time visual armor/weapon layer swapping (`Head`, `Chest`, `Legs`, `MainHand`, `OffHand`, `Cloak`) with an account-wide Transmog Mirror override system.
 - **Wing 2 Arena (`The Scorched Menagerie & Demon-Forge`):** 3-tier platformer arena with one-way drop-through floors, jump arcs, enemy waves, a Fire-damage Forge-Warden boss, and Extraction Beacon loot banking.
 - **Automated Android APK Builds:** Pushing to `main` triggers `.github/workflows/build-android-apk.yml` to compile `dreadspire-v0.1.apk`.
+
+## Project Layout
+```
+autoload/   GameState, CombatMath, LootManager (registered in project.godot)
+scenes/
+  main/     Main.tscn + MainController (arena/HUD/modal wiring)
+  combat/   ArenaBase, EnemyBase, HeroPaperDoll
+  ui/       CombatHUD, LoadoutModal and their controllers
+scripts/
+  ai/       HeroAI, PlatformNavigator
+  combat/   ArenaController, EnemyController, SkillExecutor, PaperDollVisuals
+```
+
+## Running
+Open the folder in Godot 4.3+ and press Play (main scene: `scenes/main/Main.tscn`).
+Every push to `main` builds a debug APK in GitHub Actions; download it from the run's *Artifacts* section.
