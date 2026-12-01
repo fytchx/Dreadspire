@@ -1,0 +1,45 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+
+config_version=5
+
+[application]
+
+config/name="Dreadspire: The Ley-Vaults"
+config/version="0.1"
+run/main_scene="res://scenes/main/Main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+CombatMath="*res://autoload/CombatMath.gd"
+GameState="*res://autoload/GameState.gd"
+LootManager="*res://autoload/LootManager.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+2d_physics/layer_1="WorldSolid"
+2d_physics/layer_2="OneWayPlatform"
+2d_physics/layer_3="Hero"
+2d_physics/layer_4="Enemy"
+2d_physics/layer_5="Projectile"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
