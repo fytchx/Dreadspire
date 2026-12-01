@@ -3,6 +3,8 @@ name: Build Android APK
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 env:
@@ -45,10 +47,22 @@ jobs:
           unzip -q /tmp/templates.tpz -d /tmp/templates
           mv /tmp/templates/templates ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
 
+      - name: Resolve build name
+        id: build-name
+        run: |
+          VERSION=$(sed -n 's/^config\/version="\(.*\)"$/\1/p' project.godot)
+          VERSION=${VERSION:-0.1}
+          NAME="dreadspire-v${VERSION}-$(git rev-parse --short=7 HEAD)"
+          echo "name=${NAME}" >> "$GITHUB_OUTPUT"
+          echo "Building ${NAME}"
+
+      - name: Restore debug keystore
+        run: |
+          base64 -d .github/android/debug.keystore.b64 > "$RUNNER_TEMP/debug.keystore"
+          chmod 600 "$RUNNER_TEMP/debug.keystore"
+
       - name: Configure Godot for Android export
         run: |
-          keytool -genkeypair -v -keystore ~/debug.keystore -storepass android -alias androiddebugkey \
-            -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           mkdir -p ~/.config/godot
           for f in editor_settings-4.tres editor_settings-${GODOT_VERSION}.tres; do
             cat > ~/.config/godot/$f <<SETTINGS
@@ -57,7 +71,7 @@ jobs:
           [resource]
           export/android/android_sdk_path = "${ANDROID_HOME}"
           export/android/java_sdk_path = "${JAVA_HOME}"
-          export/android/debug_keystore = "${HOME}/debug.keystore"
+          export/android/debug_keystore = "${RUNNER_TEMP}/debug.keystore"
           export/android/debug_keystore_user = "androiddebugkey"
           export/android/debug_keystore_pass = "android"
           SETTINGS
@@ -69,10 +83,11 @@ jobs:
       - name: Export APK
         run: |
           mkdir -p build/android
-          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-debug "Android" build/android/dreadspire-v0.1.apk
+          ~/godot/Godot_v${GODOT_VERSION}-stable_linux.x86_64 --headless --path . --export-debug "Android" "build/android/${{ steps.build-name.outputs.name }}.apk"
           ls -lh build/android
 
       - uses: actions/upload-artifact@v4
         with:
-          name: dreadspire-v0.1-apk
-          path: build/android/dreadspire-v0.1.apk
+          name: ${{ steps.build-name.outputs.name }}
+          path: build/android/${{ steps.build-name.outputs.name }}.apk
+          if-no-files-found: error
