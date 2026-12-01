@@ -7,7 +7,7 @@ config_version=5
 [application]
 
 config/name="Dreadspire: The Ley-Vaults"
-config/version="0.1"
+config/version="0.2"
 run/main_scene="res://scenes/main/Main.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 config/icon="res://icon.svg"

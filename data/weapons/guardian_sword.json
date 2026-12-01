@@ -1,0 +1,15 @@
+{
+  "id": "guardian_sword",
+  "name": "Runed Arming Sword",
+  "category": "1h_sword",
+  "allowed_classes": ["Vanguard"],
+  "primary_stat": "strength",
+  "damage_min": 9,
+  "damage_max": 14,
+  "aps": 1.9,
+  "range_tiles": 1.0,
+  "damage_school": "physical",
+  "is_ranged": false,
+  "cleave_targets": 2,
+  "cleave_range_mult": 1.5
+}
