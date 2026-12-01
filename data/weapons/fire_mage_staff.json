@@ -1,0 +1,15 @@
+{
+  "id": "fire_mage_staff",
+  "name": "Emberwood Staff",
+  "category": "2h_staff",
+  "allowed_classes": ["Arcanist"],
+  "primary_stat": "intellect",
+  "damage_min": 12,
+  "damage_max": 18,
+  "aps": 1.4,
+  "range_tiles": 6.0,
+  "damage_school": "fire",
+  "is_ranged": true,
+  "cleave_targets": 1,
+  "cleave_range_mult": 1.0
+}

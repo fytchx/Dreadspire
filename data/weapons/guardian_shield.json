@@ -1,0 +1,8 @@
+{
+  "id": "guardian_shield",
+  "name": "Sanctum Tower Shield",
+  "category": "shield",
+  "allowed_classes": ["Vanguard"],
+  "armor": 45,
+  "stamina": 35
+}

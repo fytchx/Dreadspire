@@ -1,0 +1,15 @@
+{
+  "id": "fire_mage_wand",
+  "name": "Cinder Wand",
+  "category": "1h_wand",
+  "allowed_classes": ["Arcanist"],
+  "primary_stat": "intellect",
+  "damage_min": 7,
+  "damage_max": 11,
+  "aps": 1.8,
+  "range_tiles": 6.0,
+  "damage_school": "fire",
+  "is_ranged": true,
+  "cleave_targets": 1,
+  "cleave_range_mult": 1.0
+}

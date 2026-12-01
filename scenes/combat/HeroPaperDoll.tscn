@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/ai/HeroAI.gd" id="1_hero"]
 [ext_resource type="Script" path="res://scripts/combat/PaperDollVisuals.gd" id="2_vis"]
 [ext_resource type="Script" path="res://scripts/ai/PlatformNavigator.gd" id="3_nav"]
 [ext_resource type="Script" path="res://scripts/combat/SkillExecutor.gd" id="4_skl"]
+[ext_resource type="Script" path="res://scripts/combat/WeaponAutoAttack.gd" id="5_wpn"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hero"]
 radius = 16.0
@@ -52,3 +53,6 @@ script = ExtResource("3_nav")
 
 [node name="SkillExecutor" type="Node" parent="."]
 script = ExtResource("4_skl")
+
+[node name="WeaponAutoAttack" type="Node" parent="."]
+script = ExtResource("5_wpn")

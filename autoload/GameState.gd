@@ -215,7 +215,12 @@ func get_total_stats() -> Dictionary:
 		"cold_res": 0.15,
 		"lightning_res": 0.15,
 		"chaos_res": 0.0,
-		"damage_bonus": 0.0
+		"damage_bonus": 0.0,
+		"haste_pct": 0.0,
+		"crit_chance": 0.05,
+		"crit_damage": 2.0,
+		"primary_stat": 12.0,
+		"movement_speed": 235.0
 	}
 	for slot in equipped_gear.keys():
 		var item: Dictionary = equipped_gear[slot]
@@ -224,7 +229,15 @@ func get_total_stats() -> Dictionary:
 		totals["fire_res"] += float(item.get("fire_res", 0.0))
 		totals["chaos_res"] += float(item.get("chaos_res", 0.0))
 		totals["damage_bonus"] += float(item.get("damage_bonus", 0.0))
+		totals["haste_pct"] += float(item.get("haste_pct", 0.0))
+		totals["crit_chance"] += float(item.get("crit_chance", 0.0))
+		totals["primary_stat"] += float(item.get("primary_value", 0.0))
 	return totals
+
+## Main-hand weapon used by the auto-attack engine, if the item names one.
+func get_equipped_weapon_id() -> String:
+	var item: Dictionary = equipped_gear.get("MainHand", {})
+	return String(item.get("weapon_id", ""))
 
 func refill_flask_on_kill() -> void:
 	if randf() < 0.35 and health_flasks < MAX_HEALTH_FLASKS:
