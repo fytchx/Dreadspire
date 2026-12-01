@@ -38,7 +38,7 @@ func _is_rage_class() -> bool:
 
 func recalculate_stats() -> void:
 	var stats: Dictionary = GameState.get_total_stats()
-	var hp_ratio: float = clampf(current_hp / maxf(max_hp, 1.0), 0.1, 1.0)
+	var hp_ratio: float = clampf(current_hp / maxf(max_hp, 1.0), 0.0, 1.0)
 	max_hp = float(stats["max_hp"])
 	current_hp = max_hp * hp_ratio
 	armor = float(stats["armor"])
@@ -94,10 +94,10 @@ func _physics_process(delta: float) -> void:
 	skill_exec.tick_cooldowns(delta, haste)
 
 	var enemies: Array = get_tree().get_nodes_in_group("enemies")
-	var stance: int = GameState.current_stance
+	var tactic: int = GameState.current_tactic
 
-	# PASSIVE stance: sprint straight to Extraction Beacon
-	if stance == GameState.PetStance.PASSIVE:
+	# EXTRACT: break off and sprint to the beacon; the satchel only banks on arrival
+	if tactic == GameState.Tactic.EXTRACT:
 		var nav_p: Dictionary = navigator.step_navigation(self, extraction_point, 20.0, false, false, delta)
 		visuals.update_animation(delta, nav_p["is_moving"], nav_p["facing"])
 		if global_position.distance_to(extraction_point) < 48.0:
@@ -113,19 +113,39 @@ func _physics_process(delta: float) -> void:
 		return
 
 	var target: Node2D = _pick_target(enemies)
+
+	# AVOID: disengage entirely and put distance between us and the nearest threat
+	if tactic == GameState.Tactic.AVOID:
+		var retreat: Vector2 = _avoid_point(target)
+		var nav_a: Dictionary = navigator.step_navigation(self, retreat, 18.0, false, false, delta)
+		visuals.update_animation(delta, nav_a["is_moving"], nav_a["facing"])
+		_emit_vitals()
+		return
+
 	if target == null:
-		# Wave cleared -> move toward Extraction Beacon
-		var nav_idle: Dictionary = navigator.step_navigation(self, extraction_point, 24.0, false, false, delta)
-		visuals.update_animation(delta, nav_idle["is_moving"], nav_idle["facing"])
-		if global_position.distance_to(extraction_point) < 48.0:
-			hero_extracted.emit()
+		# Wing cleared: hold position. Banking the satchel is the player's call via EXTRACT.
+		var nav_hold: Dictionary = navigator.step_navigation(self, global_position, 20.0, false, false, delta)
+		visuals.update_animation(delta, nav_hold["is_moving"], nav_hold["facing"])
 		_emit_vitals()
 		return
 
 	var is_ranged: bool = not _is_rage_class()
 	var desired_range: float = 240.0 if is_ranged else 68.0
-	var kite_away: bool = is_ranged and (stance == GameState.PetStance.DEFENSIVE or global_position.distance_to(target.global_position) < 115.0)
-	var hold_elevation: bool = (stance == GameState.PetStance.DEFENSIVE)
+	var kite_away: bool = false
+	var hold_elevation: bool = false
+
+	match tactic:
+		GameState.Tactic.KITE:
+			# Stand-off band: back off when the enemy closes, still cast what lands
+			desired_range = 300.0 if is_ranged else 190.0
+			kite_away = true
+		GameState.Tactic.DEF:
+			# Hold current elevation, give ground if they close to melee
+			hold_elevation = true
+			kite_away = is_ranged or global_position.distance_to(target.global_position) < 115.0
+		_:
+			# AGGRO: close to optimal range
+			kite_away = is_ranged and global_position.distance_to(target.global_position) < 115.0
 
 	var nav: Dictionary = navigator.step_navigation(self, target.global_position, desired_range, kite_away, hold_elevation, delta)
 	visuals.update_animation(delta, nav["is_moving"], nav["facing"])
@@ -152,6 +172,29 @@ func _pick_target(enemies: Array) -> Node2D:
 		if d < best_dist:
 			best_dist = d
 			best = e
+	return best
+
+# Farthest reachable platform from the current threat, used by the AVOID tactic.
+func _avoid_point(threat: Node2D) -> Vector2:
+	var best: Vector2 = global_position
+	var best_score: float = -INF
+	for p in get_tree().get_nodes_in_group("platforms"):
+		var cs: CollisionShape2D = p.get_node_or_null("CollisionShape2D")
+		if cs == null or not (cs.shape is RectangleShape2D):
+			continue
+		var size: Vector2 = cs.shape.size
+		var center: Vector2 = p.global_position + cs.position
+		var stand: Vector2 = Vector2(center.x, center.y - size.y * 0.5)
+		var travel: float = stand.distance_to(global_position)
+		if travel > 600.0:
+			continue
+		var threat_dist: float = 999.0
+		if is_instance_valid(threat):
+			threat_dist = stand.distance_to(threat.global_position)
+		var score: float = threat_dist - travel * 0.25
+		if score > best_score:
+			best_score = score
+			best = stand
 	return best
 
 func _apply_skill_effect(result: Dictionary, target: Node2D, enemies: Array) -> void:

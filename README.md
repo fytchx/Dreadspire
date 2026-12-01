@@ -1,9 +1,9 @@
 # Dreadspire: The Ley-Vaults (Playable Slice v0.1)
 
-A 2D side-scrolling platformer ARPG auto-battler built in **Godot 4.3+**, blending *Path of Exile* itemization and elemental resistance checks, *World of Warcraft* pet stances and transmog collection, and *Karazhan*-inspired haunted arcane spire wings.
+A 2D side-scrolling platformer ARPG auto-battler built in **Godot 4.3+**, blending *Path of Exile* itemization and elemental resistance checks, *World of Warcraft*-style tactical behavior control (Tactics) and transmog collection, and *Karazhan*-inspired haunted arcane spire wings.
 
 ## Features in Playable Slice v0.1
-- **Portrait-First Adaptive UI (`720x1280`):** Dark-fantasy gothic HUD with Health/Resource globes, 4-button priority ability bar, 3 Health + 5 Resource flasks, WoW Pet Stances (`Aggressive`, `Defensive`, `Passive`), and Chrono-Astrolabe speed controls (`0.25x`, `1.0x`, `2.0x`, plus `Timeline Freeze` loadout pause).
+- **Portrait-First Adaptive UI (`720x1280`):** Dark-fantasy gothic HUD with Health/Resource globes, 4-button priority ability bar, 3 Health + 5 Resource flasks, a 5-button Tactics bar (`AGGRO`, `KITE`, `DEF`, `AVOID`, `EXTRACT`), and Chrono-Astrolabe speed controls (`0.25x`, `1.0x`, `2.0x`, plus `Timeline Freeze` loadout pause).
 - **2 Playable Classes & 4 Specializations:**
   - **Vanguard** (*Juggernaut* & *Berserker*) — Rage resource, melee gap-closers, ground slams, and stacking Bleeds.
   - **Arcanist** (*Pyromancer* & *Shadowweaver*) — Mana resource, projectile/AoE spells, Ignite & Chaos DoTs, and defensive blinks.

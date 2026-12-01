@@ -1,19 +1,29 @@
 extends Node
 
-signal stance_changed(new_stance: int)
+signal tactic_changed(new_tactic: int)
 signal speed_changed(new_speed: float)
 signal freeze_toggled(is_frozen: bool)
 signal loadout_updated
 signal flasks_updated
 signal run_state_changed(status_text: String)
 
-enum PetStance {
-	AGGRESSIVE,
-	DEFENSIVE,
-	PASSIVE
+enum Tactic {
+	AGGRO,
+	KITE,
+	DEF,
+	AVOID,
+	EXTRACT
 }
 
-var current_stance: int = PetStance.AGGRESSIVE
+const TACTIC_NAMES := {
+	Tactic.AGGRO: "AGGRO",
+	Tactic.KITE: "KITE",
+	Tactic.DEF: "DEF",
+	Tactic.AVOID: "AVOID",
+	Tactic.EXTRACT: "EXTRACT"
+}
+
+var current_tactic: int = Tactic.AGGRO
 var current_speed: float = 1.0
 var is_timeline_frozen: bool = false
 var can_midrun_swap: bool = true # True in Campaign wings, false in Fractured Apex
@@ -143,9 +153,9 @@ func _init_starter_gear() -> void:
 		}
 	}
 
-func set_stance(stance: int) -> void:
-	current_stance = stance
-	stance_changed.emit(current_stance)
+func set_tactic(tactic: int) -> void:
+	current_tactic = tactic
+	tactic_changed.emit(current_tactic)
 
 func set_game_speed(speed: float) -> void:
 	current_speed = speed

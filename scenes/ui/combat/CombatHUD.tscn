@@ -79,27 +79,39 @@ layout_mode = 2
 size_flags_horizontal = 3
 text = "FREEZE / GEAR"
 
-[node name="StanceRow" type="HBoxContainer" parent="BottomPanel"]
+[node name="TacticRow" type="HBoxContainer" parent="BottomPanel"]
 layout_mode = 2
-theme_override_constants/separation = 8
+theme_override_constants/separation = 6
 
-[node name="AggressiveBtn" type="Button" parent="BottomPanel/StanceRow"]
+[node name="AggroBtn" type="Button" parent="BottomPanel/TacticRow"]
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Stance: AGGRESSIVE"
+text = "AGGRO"
 
-[node name="DefensiveBtn" type="Button" parent="BottomPanel/StanceRow"]
+[node name="KiteBtn" type="Button" parent="BottomPanel/TacticRow"]
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Stance: DEFENSIVE"
+text = "KITE"
 
-[node name="PassiveBtn" type="Button" parent="BottomPanel/StanceRow"]
+[node name="DefBtn" type="Button" parent="BottomPanel/TacticRow"]
 custom_minimum_size = Vector2(0, 46)
 layout_mode = 2
 size_flags_horizontal = 3
-text = "Stance: EXTRACT"
+text = "DEF"
+
+[node name="AvoidBtn" type="Button" parent="BottomPanel/TacticRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "AVOID"
+
+[node name="ExtractBtn" type="Button" parent="BottomPanel/TacticRow"]
+custom_minimum_size = Vector2(0, 46)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "EXTRACT"
 
 [node name="FlaskRow" type="HBoxContainer" parent="BottomPanel"]
 layout_mode = 2

@@ -62,6 +62,8 @@ func _plan_climb(body: CharacterBody2D, target_pos: Vector2) -> Dictionary:
 		if top < target_pos.y - 80.0:
 			continue # would overshoot the target's height
 		var cx: float = p.global_position.x + cs.position.x
+		if absf(cx - target_pos.x) > absf(body.global_position.x - target_pos.x) + 100.0:
+			continue # this climb walks away from the target, not toward it
 		var half: float = maxf(size.x * 0.5 - EDGE_INSET, 0.0)
 		var land_x: float = clampf(body.global_position.x, cx - half, cx + half)
 		var jump_x: float = clampf(land_x, support.x, support.y)

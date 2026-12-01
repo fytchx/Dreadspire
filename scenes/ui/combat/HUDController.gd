@@ -20,9 +20,11 @@ signal restart_run_requested
 @onready var res_flask_btn: Button = $BottomPanel/FlaskRow/ResourceFlaskBtn
 @onready var satchel_label: Label = $BottomPanel/FlaskRow/SatchelLabel
 
-@onready var stance_aggr_btn: Button = $BottomPanel/StanceRow/AggressiveBtn
-@onready var stance_def_btn: Button = $BottomPanel/StanceRow/DefensiveBtn
-@onready var stance_pass_btn: Button = $BottomPanel/StanceRow/PassiveBtn
+@onready var tactic_aggro_btn: Button = $BottomPanel/TacticRow/AggroBtn
+@onready var tactic_kite_btn: Button = $BottomPanel/TacticRow/KiteBtn
+@onready var tactic_def_btn: Button = $BottomPanel/TacticRow/DefBtn
+@onready var tactic_avoid_btn: Button = $BottomPanel/TacticRow/AvoidBtn
+@onready var tactic_extract_btn: Button = $BottomPanel/TacticRow/ExtractBtn
 
 @onready var speed_slow_btn: Button = $BottomPanel/ChronoRow/SlowBtn
 @onready var speed_norm_btn: Button = $BottomPanel/ChronoRow/NormBtn
@@ -39,9 +41,11 @@ signal restart_run_requested
 var hero_ref: HeroAI = null
 
 func _ready() -> void:
-	stance_aggr_btn.pressed.connect(func(): GameState.set_stance(GameState.PetStance.AGGRESSIVE))
-	stance_def_btn.pressed.connect(func(): GameState.set_stance(GameState.PetStance.DEFENSIVE))
-	stance_pass_btn.pressed.connect(func(): GameState.set_stance(GameState.PetStance.PASSIVE))
+	tactic_aggro_btn.pressed.connect(func(): GameState.set_tactic(GameState.Tactic.AGGRO))
+	tactic_kite_btn.pressed.connect(func(): GameState.set_tactic(GameState.Tactic.KITE))
+	tactic_def_btn.pressed.connect(func(): GameState.set_tactic(GameState.Tactic.DEF))
+	tactic_avoid_btn.pressed.connect(func(): GameState.set_tactic(GameState.Tactic.AVOID))
+	tactic_extract_btn.pressed.connect(func(): GameState.set_tactic(GameState.Tactic.EXTRACT))
 
 	speed_slow_btn.pressed.connect(func(): GameState.set_game_speed(0.25))
 	speed_norm_btn.pressed.connect(func(): GameState.set_game_speed(1.0))
@@ -54,7 +58,7 @@ func _ready() -> void:
 
 	GameState.flasks_updated.connect(_refresh_flasks)
 	GameState.loadout_updated.connect(_refresh_header_and_skills)
-	GameState.stance_changed.connect(_refresh_stance_highlight)
+	GameState.tactic_changed.connect(_refresh_tactic_highlight)
 	GameState.speed_changed.connect(_refresh_speed_highlight)
 	LootManager.satchel_updated.connect(_refresh_satchel)
 
@@ -62,7 +66,7 @@ func _ready() -> void:
 	_refresh_flasks()
 	_refresh_satchel()
 	_refresh_header_and_skills()
-	_refresh_stance_highlight(GameState.current_stance)
+	_refresh_tactic_highlight(GameState.current_tactic)
 	_refresh_speed_highlight(GameState.current_speed)
 
 func bind_hero(hero: HeroAI) -> void:
@@ -127,10 +131,19 @@ func _refresh_header_and_skills() -> void:
 		int(stats["armor"])
 	]
 
-func _refresh_stance_highlight(stance: int) -> void:
-	stance_aggr_btn.modulate = Color(1.0, 0.45, 0.45) if stance == GameState.PetStance.AGGRESSIVE else Color(0.75, 0.75, 0.8)
-	stance_def_btn.modulate = Color(0.45, 0.80, 1.0) if stance == GameState.PetStance.DEFENSIVE else Color(0.75, 0.75, 0.8)
-	stance_pass_btn.modulate = Color(0.45, 1.0, 0.60) if stance == GameState.PetStance.PASSIVE else Color(0.75, 0.75, 0.8)
+func _refresh_tactic_highlight(tactic: int) -> void:
+	var buttons: Dictionary = {
+		GameState.Tactic.AGGRO: tactic_aggro_btn,
+		GameState.Tactic.KITE: tactic_kite_btn,
+		GameState.Tactic.DEF: tactic_def_btn,
+		GameState.Tactic.AVOID: tactic_avoid_btn,
+		GameState.Tactic.EXTRACT: tactic_extract_btn
+	}
+	for t in buttons.keys():
+		var b: Button = buttons[t]
+		var active: bool = (t == tactic)
+		b.text = ("\u25B6 " if active else "") + String(GameState.TACTIC_NAMES[t])
+		b.modulate = Color(1.0, 0.88, 0.5) if active else Color(0.72, 0.72, 0.80)
 
 func _refresh_speed_highlight(spd: float) -> void:
 	speed_slow_btn.modulate = Color(0.45, 0.90, 1.0) if is_equal_approx(spd, 0.25) else Color(0.75, 0.75, 0.8)
