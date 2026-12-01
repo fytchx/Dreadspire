@@ -10,6 +10,9 @@ on:
 env:
   GODOT_VERSION: "4.3"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -91,3 +94,41 @@ jobs:
           name: ${{ steps.build-name.outputs.name }}
           path: build/android/${{ steps.build-name.outputs.name }}.apk
           if-no-files-found: error
+
+      - name: Prepare APKs for release
+        id: apks
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          APK="build/android/${{ steps.build-name.outputs.name }}.apk"
+          cp "$APK" build/android/dreadspire-latest.apk
+          echo "sha=$(git rev-parse --short=7 HEAD)" >> "$GITHUB_OUTPUT"
+          echo "after=${APK}" >> "$GITHUB_OUTPUT"
+
+      # One release per build, with the .apk attached directly:
+      # https://github.com/fytchx/Dreadspire/releases/download/build-<short sha>/<apk name>
+      - name: Publish build release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: build-${{ steps.apks.outputs.sha }}
+          name: Build ${{ steps.build-name.outputs.name }}
+          body: |
+            Automated build `${{ steps.build-name.outputs.name }}` from `${{ github.sha }}`.
+            Signed with the fixed debug key, so it installs over any earlier build.
+          prerelease: false
+          make_latest: true
+          files: ${{ steps.apks.outputs.after }}
+
+      # Rolling link that always serves the newest build:
+      # https://github.com/fytchx/Dreadspire/releases/download/latest/dreadspire-latest.apk
+      - name: Update latest link
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest build
+          body: |
+            Newest build from `main`: `${{ steps.build-name.outputs.name }}` (`${{ github.sha }}`).
+          prerelease: false
+          make_latest: false
+          files: build/android/dreadspire-latest.apk
