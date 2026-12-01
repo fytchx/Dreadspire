@@ -10,6 +10,9 @@ on:
 env:
   GODOT_VERSION: "4.3"
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -91,3 +94,22 @@ jobs:
           name: ${{ steps.build-name.outputs.name }}
           path: build/android/${{ steps.build-name.outputs.name }}.apk
           if-no-files-found: error
+
+      # Rolling "latest" release: one permanent, public, no-login download link
+      # https://github.com/fytchx/Dreadspire/releases/download/latest/dreadspire-latest.apk
+      - name: Publish to latest release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp "build/android/${{ steps.build-name.outputs.name }}.apk" build/android/dreadspire-latest.apk
+          echo "Publishing ${{ steps.build-name.outputs.name }} as dreadspire-latest.apk"
+
+      - name: Upload release asset
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest build
+          body: Automated build of `${{ steps.build-name.outputs.name }}` from `${{ github.sha }}`.
+          prerelease: false
+          make_latest: true
+          files: build/android/dreadspire-latest.apk
