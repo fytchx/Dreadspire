@@ -9,6 +9,7 @@ signal hero_extracted
 @onready var visuals: PaperDollVisuals = $PaperDollVisuals
 @onready var navigator: PlatformNavigator = $PlatformNavigator
 @onready var skill_exec: SkillExecutor = $SkillExecutor
+@onready var weapon: WeaponAutoAttack = $WeaponAutoAttack
 
 var max_hp: float = 300.0
 var current_hp: float = 300.0
@@ -29,6 +30,7 @@ var extraction_point: Vector2 = Vector2(630, 770)
 func _ready() -> void:
 	GameState.loadout_updated.connect(recalculate_stats)
 	recalculate_stats()
+	weapon.refresh_from_gear(GameState.selected_class)
 	current_hp = max_hp
 	current_resource = 25.0 if _is_rage_class() else max_resource
 	_emit_vitals()
@@ -43,6 +45,8 @@ func recalculate_stats() -> void:
 	current_hp = max_hp * hp_ratio
 	armor = float(stats["armor"])
 	damage_bonus = float(stats["damage_bonus"])
+	if is_node_ready():
+		weapon.refresh_from_gear(GameState.selected_class)
 	resistances = {
 		"Fire": float(stats["fire_res"]),
 		"Cold": float(stats["cold_res"]),
@@ -94,6 +98,8 @@ func _physics_process(delta: float) -> void:
 	skill_exec.tick_cooldowns(delta, haste)
 
 	var enemies: Array = get_tree().get_nodes_in_group("enemies")
+	var facing: float = 1.0 if visuals.scale.x >= 0.0 else -1.0
+	weapon.tick(delta, self, GameState.get_total_stats(), facing, _pick_target(enemies))
 	var tactic: int = GameState.current_tactic
 
 	# EXTRACT: break off and sprint to the beacon; the satchel only banks on arrival
@@ -199,6 +205,9 @@ func _avoid_point(threat: Node2D) -> Vector2:
 
 func _apply_skill_effect(result: Dictionary, target: Node2D, enemies: Array) -> void:
 	var skill: Dictionary = result["skill"]
+	var cast_time: float = float(skill.get("cast_time", 0.0))
+	if cast_time > 0.0:
+		weapon.begin_cast(cast_time)
 	var cost: float = float(skill["cost"])
 	var power: float = float(result["power"])
 	var school: int = int(skill["school"])
